@@ -1,0 +1,403 @@
+@import "tailwindcss";
+
+:root {
+  --ivory: #f8efe3;
+  --gold: #ae8548;
+  --olive: #3e472e;
+  --ink: #30271f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.boutique-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 18px 6%;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(28px, 3.4vw, 48px);
+  letter-spacing: -2px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.lunar-mark {
+  color: var(--gold);
+  font-size: 20px;
+  letter-spacing: 4px;
+  margin-bottom: 7px;
+}
+
+.boutique-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(16px, 3vw, 45px);
+  font-size: 18px;
+}
+
+.boutique-header nav a:hover {
+  color: #8b6531;
+}
+
+.hero {
+  min-height: 520px;
+  height: 65svh;
+  max-height: 780px;
+  display: flex;
+  align-items: center;
+  padding: 60px 6%;
+  background:
+    url("/images/hero.png") center / cover no-repeat;
+}
+
+.hero-content {
+  max-width: 48%;
+  color: #29301e;
+}
+
+.hero-moon {
+  display: block;
+  color: var(--gold);
+  font-size: 80px;
+  line-height: 1;
+}
+
+.hero h1 {
+  font-size: clamp(44px, 5.4vw, 86px);
+  line-height: 1.02;
+  letter-spacing: -3px;
+  margin: 12px 0 30px;
+}
+
+.boutique-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+  padding: 16px 30px;
+  background: var(--olive);
+  color: var(--ivory);
+  border: 1px solid var(--gold);
+  border-radius: 50px;
+  font-size: 20px;
+  transition: background .2s ease;
+}
+
+.boutique-button:hover {
+  background: #555e40;
+}
+
+.boutique-button span {
+  color: #e8be78;
+}
+
+.collection {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 28px 2%;
+}
+
+.category {
+  aspect-ratio: 1.4;
+  position: relative;
+  background-image: url("/images/collection.png");
+  background-size: 300% auto;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  transition: box-shadow .2s ease;
+}
+
+.category:hover {
+  box-shadow: 0 8px 24px #533c2020;
+}
+
+.category h2 {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  font-size: clamp(23px, 2.7vw, 42px);
+  color: #29301e;
+  text-shadow: 0 1px 8px #fff8;
+}
+
+.category h2::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 2px;
+  margin-top: 8px;
+  background: var(--gold);
+}
+
+.adoption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 35px 20px;
+  margin: 20px 5%;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  text-align: center;
+}
+
+.adoption span {
+  font-size: 48px;
+  color: var(--gold);
+}
+
+.adoption h2 {
+  font-size: 30px;
+  color: var(--olive);
+}
+
+.story {
+  max-width: 1200px;
+  margin: 70px auto;
+  padding: 0 25px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.story-image {
+  position: relative;
+  min-height: 350px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.story-content h2 {
+  font-size: clamp(34px, 4vw, 56px);
+  color: var(--olive);
+  margin-bottom: 15px;
+}
+
+.story-content p {
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+footer {
+  background: #e9ddcc;
+  text-align: center;
+  padding: 35px 20px;
+}
+
+footer strong {
+  font-size: 28px;
+  font-weight: normal;
+}
+
+footer p {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+a:focus-visible {
+  outline: 3px solid #996b2a;
+  outline-offset: 5px;
+}
+
+@media (max-width: 768px) {
+  .boutique-header {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .boutique-header nav {
+    font-size: 15px;
+    gap: 16px;
+  }
+
+  .hero {
+    min-height: 460px;
+    padding: 30px;
+    background:
+      linear-gradient(90deg, #f8efe3ee, transparent),
+      url("/images/hero.png") 60% center / cover no-repeat;
+  }
+
+  .hero-content {
+    max-width: 78%;
+  }
+
+  .hero h1 {
+    font-size: 48px;
+    letter-spacing: -2px;
+  }
+
+  .boutique-button {
+    font-size: 16px;
+    padding: 13px 22px;
+  }
+
+  .collection,
+  .story {
+    grid-template-columns: 1fr;
+  }
+
+  .collection {
+    padding: 18px;
+  }
+
+  .story {
+    gap: 24px;
+    margin: 40px auto;
+  }
+}
+
+.cat-top {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  z-index: 50;
+  width: 58px;
+  height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--olive);
+  color: var(--ivory);
+  border-radius: 45% 45% 42% 42%;
+  box-shadow: 0 5px 20px #30271f44;
+  transition: transform .2s ease;
+}
+
+.cat-top::before,
+.cat-top::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  width: 22px;
+  height: 24px;
+  background: var(--olive);
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
+.cat-top::before {
+  left: 3px;
+}
+
+.cat-top::after {
+  right: 3px;
+  transform: scaleX(-1);
+}
+
+.cat-top span {
+  color: #e8be78;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.cat-top small {
+  font-size: 12px;
+}
+
+.cat-top:hover {
+  transform: translateY(-4px);
+}
+
+.cat-top {
+  width: 88px;
+  height: auto;
+  right: 18px;
+  bottom: 18px;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 12px;
+  gap: 2px;
+}
+
+.cat-top::before,
+.cat-top::after {
+  display: none;
+}
+
+.cat-top svg {
+  width: 88px;
+  height: 88px;
+  overflow: visible;
+  filter: drop-shadow(0 4px 5px #30271f33);
+}
+
+.cat-top small {
+  background: var(--olive);
+  color: var(--ivory);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.cat-tail {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+}
+
+.cat-top:hover .cat-tail,
+.cat-top:focus-visible .cat-tail {
+  animation: tail-wag 0.85s ease-in-out infinite;
+}
+
+@keyframes tail-wag {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-18deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-tail {
+    animation: none !important;
+  }
+
+  .cat-top {
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.cat-top:hover .cat-tail,
+.cat-top:focus-visible .cat-tail {
+  animation: tail-wag 2s ease-in-out infinite;
+}
+
+@keyframes tail-wag {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-12deg); }
+}
+
+.cat-top small {
+  background: transparent;
+  color: #171717;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-tail {
+    animation: none !important;
+  }
+}
