@@ -1,10 +1,7 @@
+import Catalog from "../components/Catalog";
 import Image from "next/image";
 
-const categories = [
-  { name: "Conforto", id: "conforto", position: "0%" },
-  { name: "Brincadeiras", id: "brincadeiras", position: "50%" },
-  { name: "Alimentação", id: "alimentacao", position: "100%" },
-];
+
 
 export default function Home() {
   return (
@@ -37,21 +34,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="colecao" className="collection"
-          aria-label="Nossas categorias">
-          {categories.map(category => (
-            <article
-              id={category.id}
-              key={category.id}
-              className="category"
-              style={{
-                backgroundPosition: `${category.position} center`
-              }}
-            >
-              <h2>{category.name}</h2>
-            </article>
-          ))}
-        </section>
+        <Catalog />
 
         <section id="adocao" className="adoption">
           <span aria-hidden="true">☾</span>
